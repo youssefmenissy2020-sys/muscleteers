@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- iOS & Android Web App Capabilities for "Add to Home Screen" -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Muscleteers">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Muscleteers - Gym Attendance & Track Race</title>
+    
+    <!-- Custom Muscleteers App Icon (SVG Data URI for Browser & Home Screen) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='shieldBg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E3A8A'/%3E%3Cstop offset='100%25' stop-color='%230F172A'/%3E%3C/linearGradient%3E%3ClinearGradient id='goldRim' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FDE68A'/%3E%3Cstop offset='50%25' stop-color='%23F59E0B'/%3E%3Cstop offset='100%25' stop-color='%23B45309'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M60 6 L108 24 V62 C108 90 86 108 60 116 C34 108 12 90 12 62 V24 Z' fill='url(%23shieldBg)' stroke='url(%23goldRim)' stroke-width='5'/%3E%3Crect x='14' y='44' width='92' height='5' rx='2.5' fill='%2394A3B8'/%3E%3Crect x='10' y='37' width='7' height='19' rx='2' fill='%23334155' stroke='%23CBD5E1' stroke-width='1.5'/%3E%3Crect x='103' y='37' width='7' height='19' rx='2' fill='%23334155' stroke='%23CBD5E1' stroke-width='1.5'/%3E%3Cpath d='M25 46 C25 36 41 36 41 46 V60 H25 Z' fill='%2338BDF8'/%3E%3Ccircle cx='33' cy='46' r='6.5' fill='%23FDBA74'/%3E%3Cpath d='M23 58 C23 52 43 52 43 58 L45 78 H21 Z' fill='%232563EB'/%3E%3Ccircle cx='93' cy='41' r='4.5' fill='%2378350F'/%3E%3Ccircle cx='87' cy='46' r='6.5' fill='%23FDE047'/%3E%3Cpath d='M81 44 C81 38 93 38 93 44' fill='none' stroke='%2378350F' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M77 58 C77 52 97 52 97 58 L99 78 H75 Z' fill='%230284C7'/%3E%3Ccircle cx='60' cy='40' r='8' fill='%23FDBA74'/%3E%3Cpath d='M52 38 C52 31 68 31 68 38' fill='%231E293B'/%3E%3Cpath d='M45 56 C45 48 75 48 75 56 L78 82 H42 Z' fill='%233B82F6' stroke='%23E2E8F0' stroke-width='1.5'/%3E%3Cpath d='M44 82 L60 76 L76 82 L72 98 L60 104 L48 98 Z' fill='url(%23goldRim)'/%3E%3Ctext x='60' y='95' font-family='Arial,sans-serif' font-weight='900' font-size='15' fill='%230F172A' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230F172A'/%3E%3Cpath d='M60 10 L104 26 V62 C104 88 84 104 60 112 C36 104 16 88 16 62 V26 Z' fill='%231E3A8A' stroke='%23F59E0B' stroke-width='4'/%3E%3Ccircle cx='34' cy='48' r='7' fill='%2338BDF8'/%3E%3Ccircle cx='34' cy='48' r='5' fill='%23FDBA74'/%3E%3Ccircle cx='86' cy='48' r='5.5' fill='%23FDBA74'/%3E%3Ccircle cx='60' cy='42' r='7.5' fill='%23FDBA74'/%3E%3Cpath d='M44 60 C44 52 76 52 76 60 L78 84 H42 Z' fill='%233B82F6'/%3E%3Ctext x='60' y='98' font-family='Arial,sans-serif' font-weight='900' font-size='18' fill='%23FBBF24' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        bright: {
+                            bg: '#F4F7FB',
+                            card: '#FFFFFF',
+                            cardHover: '#F8FAFC',
+                            border: '#E2E8F0',
+                            blue: '#007AFF',
+                            green: '#10B981',
+                            orange: '#FF6B00',
+                            track: '#E04F33',
+                            trackDark: '#C83E23',
+                            gold: '#F59E0B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F4F7FB;
+            color: #0F172A;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        .ios-blur-light {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.96); opacity: 0.65; }
+            70% { transform: scale(1.06); opacity: 0; }
+            100% { transform: scale(1.06); opacity: 0; }
+        }
+        .animate-pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+        @keyframes runner-bob {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-3px) rotate(2deg); }
+        }
+        .animate-runner {
+            animation: runner-bob 0.9s ease-in-out infinite;
+        }
+        /* Checkered Finish Line Pattern */
+        .finish-checkers {
+            background-image: 
+                linear-gradient(45deg, #0f172a 25%, transparent 25%), 
+                linear-gradient(-45deg, #0f172a 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #0f172a 75%), 
+                linear-gradient(-45deg, transparent 75%, #0f172a 75%);
+            background-size: 10px 10px;
+            background-position: 0 0, 0 5px, 5px -5px, -5px 0px;
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center pb-12">
+
+    <!-- Top Navigation Bar (Bright Sticky Header) -->
+    <header class="w-full sticky top-0 z-30 ios-blur-light border-b border-slate-200/80 px-4 py-3 shadow-sm">
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <!-- Custom Muscleteers Trio Crest (1 Man + 2 Ladies incl. 1 Hijabi in Gym Gear) -->
+                <div class="w-11 h-11 shrink-0 drop-shadow-md">
+                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Muscleteers Crest">
+                        <defs>
+                            <linearGradient id="crestBg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#1E3A8A"/>
+                                <stop offset="100%" stop-color="#0F172A"/>
+                            </linearGradient>
+                            <linearGradient id="crestGold" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#FDE68A"/>
+                                <stop offset="50%" stop-color="#F59E0B"/>
+                                <stop offset="100%" stop-color="#B45309"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Shield Base -->
+                        <path d="M60 6 L108 24 V62 C108 90 86 108 60 116 C34 108 12 90 12 62 V24 Z" fill="url(#crestBg)" stroke="url(#crestGold)" stroke-width="5"/>
+                        
+                        <!-- Barbell Behind Trio -->
+                        <rect x="13" y="45" width="94" height="5" rx="2.5" fill="#94A3B8"/>
+                        <rect x="8" y="37" width="7" height="21" rx="2" fill="#334155" stroke="#E2E8F0" stroke-width="1.5"/>
+                        <rect x="105" y="37" width="7" height="21" rx="2" fill="#334155" stroke="#E2E8F0" stroke-width="1.5"/>
+
+                        <!-- Left Lady (Hijabi Athlete in Gym Hoodie/Top) -->
+                        <path d="M23 47 C23 35 41 35 41 47 V63 H23 Z" fill="#38BDF8"/>
+                        <circle cx="32" cy="46" r="6.2" fill="#FDBA74"/>
+                        <path d="M26 45 C26 40 38 40 38 45" fill="none" stroke="#0284C7" stroke-width="2"/>
+                        <path d="M20 60 C20 53 44 53 44 60 L46 80 H18 Z" fill="#2563EB"/>
+
+                        <!-- Right Lady (Athletic Ponytail in Gym Top) -->
+                        <circle cx="95" cy="40" r="4.5" fill="#78350F"/>
+                        <circle cx="88" cy="46" r="6.2" fill="#FDBA74"/>
+                        <path d="M82 44 C82 37 94 37 94 44" fill="none" stroke="#78350F" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M76 60 C76 53 100 53 100 60 L102 80 H74 Z" fill="#0284C7"/>
+
+                        <!-- Center Man (Musketeer Hero in Sleeveless Gym Hoodie) -->
+                        <circle cx="60" cy="39" r="8" fill="#FDBA74"/>
+                        <path d="M52 37 C52 29 68 29 68 37" fill="#1E293B"/>
+                        <!-- Muscular Arms -->
+                        <circle cx="43" cy="63" r="6.5" fill="#FDBA74"/>
+                        <circle cx="77" cy="63" r="6.5" fill="#FDBA74"/>
+                        <!-- Gym Tank/Hoodie -->
+                        <path d="M45 55 C45 47 75 47 75 55 L78 83 H42 Z" fill="#3B82F6" stroke="#E2E8F0" stroke-width="1.5"/>
+                        <path d="M53 49 L60 61 L67 49" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+
+                        <!-- Gold "M" Belt Buckle Crest -->
+                        <path d="M43 82 L60 76 L77 82 L73 99 L60 106 L47 99 Z" fill="url(#crestGold)" stroke="#0F172A" stroke-width="1.5"/>
+                        <text x="60" y="96" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="16" fill="#0F172A" text-anchor="middle">M</text>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-extrabold tracking-tight leading-none text-slate-900">Muscleteers</h1>
+                    <span class="text-[11px] text-slate-500 font-semibold">All For Gains • Track Race</span>
+                </div>
+            </div>
+            
+            <!-- Share & Profile Actions -->
+            <div class="flex items-center space-x-2">
+                <button id="shareBtn" class="p-2.5 rounded-full bg-blue-50 hover:bg-blue-100 active:scale-95 transition text-blue-600" aria-label="Share App">
+                    <i data-lucide="share" class="w-4 h-4"></i>
+                </button>
+                <button id="editProfileBtn" class="flex items-center space-x-2 pl-1.5 pr-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 active:scale-95 transition border border-slate-200">
+                    <div id="headerAvatarContainer" class="w-7 h-7 rounded-full overflow-hidden bg-blue-100 flex items-center justify-center text-xs font-bold text-blue-700 shrink-0">
+                        💪
+                    </div>
+                    <span id="headerName" class="text-xs font-bold text-slate-800 max-w-[80px] truncate">Loading...</span>
+                </button>
+                <button id="switchAccountBtn" class="p-2 rounded-full bg-slate-100 hover:bg-slate-200 active:scale-95 transition text-slate-500 hover:text-slate-900" title="Switch Account">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-md px-4 pt-5 space-y-6">
+
+        <!-- Notification Banner (Custom Toast) -->
+        <div id="toastBanner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm px-4 py-3 rounded-2xl bg-slate-900/95 text-white shadow-2xl flex items-center space-x-3 transition-all duration-300">
+            <i id="toastIcon" data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+            <p id="toastMessage" class="text-sm font-medium"></p>
+        </div>
+
+        <!-- Check-In Hero Card -->
+        <section class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-lg shadow-slate-200/50 relative overflow-hidden">
+            <div class="flex justify-between items-start mb-5">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-blue-600" id="currentDateDisplay">Today</p>
+                    <h2 class="text-2xl font-black text-slate-900 mt-0.5" id="greetingText">Ready to race?</h2>
+                </div>
+                <div class="px-3 py-1 rounded-full bg-orange-50 border border-orange-200 flex items-center space-x-1">
+                    <i data-lucide="flame" class="w-3.5 h-3.5 text-orange-500 fill-orange-500"></i>
+                    <span class="text-xs font-extrabold text-orange-600" id="userStreakBadge">0 Streak</span>
+                </div>
+            </div>
+
+            <!-- Big Interactive Check-In Button -->
+            <div class="flex flex-col items-center justify-center my-2">
+                <div class="relative w-full">
+                    <div id="pulseRing" class="absolute inset-0 rounded-2xl bg-emerald-400/40 animate-pulse-ring pointer-events-none"></div>
+                    <button id="checkInBtn" class="relative w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-105 active:scale-[0.98] transition-all duration-200 shadow-lg shadow-emerald-500/30 flex items-center justify-center space-x-3 text-white font-extrabold text-lg">
+                        <i data-lucide="check-circle" class="w-6 h-6 stroke-[2.5]"></i>
+                        <span id="checkInBtnText">Check In Now</span>
+                    </button>
+                </div>
+                <button id="withdrawCheckInBtn" class="hidden mt-3 px-4 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 active:scale-95 transition border border-rose-200 text-rose-600 text-xs font-bold flex items-center space-x-1.5">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    <span>Withdraw Today's Check-In</span>
+                </button>
+                <p id="lastCheckInText" class="text-xs text-slate-500 font-medium mt-3 text-center">Tap above when you arrive at the gym</p>
+            </div>
+
+            <!-- Personal Stats Row -->
+            <div class="grid grid-cols-3 gap-3 mt-5 pt-5 border-t border-slate-100">
+                <div class="bg-slate-50 rounded-2xl p-3 text-center border border-slate-100">
+                    <p class="text-[11px] font-semibold text-slate-500">Total Laps</p>
+                    <p id="statTotalVisits" class="text-xl font-black text-slate-900 mt-0.5">0</p>
+                </div>
+                <div class="bg-blue-50/70 rounded-2xl p-3 text-center border border-blue-100">
+                    <p class="text-[11px] font-semibold text-blue-600">This Month</p>
+                    <p id="statMonthVisits" class="text-xl font-black text-blue-600 mt-0.5">0</p>
+                </div>
+                <div class="bg-amber-50/80 rounded-2xl p-3 text-center border border-amber-100">
+                    <p class="text-[11px] font-semibold text-amber-600">Rank</p>
+                    <p id="statUserRank" class="text-xl font-black text-amber-600 mt-0.5">#-</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RUNNING TRACK LEADERBOARD SECTION -->
+        <section class="space-y-3">
+            <div class="flex flex-col space-y-2.5 px-1">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-lg">🏟️</span>
+                        <div>
+                            <h3 class="text-base font-extrabold tracking-tight text-slate-900 leading-none">Live Track Race</h3>
+                            <span class="text-[11px] text-slate-500 font-medium">Tap any Muscleteer to see their history</span>
+                        </div>
+                    </div>
+                    <!-- Filter Pills -->
+                    <div class="flex bg-slate-200/80 p-1 rounded-xl shrink-0">
+                        <button id="filterAllTime" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-900 shadow-sm transition">All-Time</button>
+                        <button id="filterQuarterly" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition">This Quarter</button>
+                        <button id="filterMonthly" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition">This Month</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stadium Running Track Arena -->
+            <div class="rounded-3xl overflow-hidden shadow-xl shadow-orange-900/15 border-4 border-emerald-600 bg-emerald-500 relative">
+                <!-- Stadium Top Grass Header -->
+                <div class="bg-gradient-to-r from-emerald-600 via-emerald-500 to-emerald-600 px-4 py-2 flex items-center justify-between text-white text-[11px] font-extrabold uppercase tracking-wider border-b-2 border-white/40">
+                    <span class="flex items-center space-x-1"><span>🚩</span><span>Start Line</span></span>
+                    <span class="bg-black/20 px-2.5 py-0.5 rounded-full text-[10px]" id="trackLeaderBadge">Race in Progress</span>
+                    <span class="flex items-center space-x-1"><span>Finish</span><span>🏁</span></span>
+                </div>
+
+                <!-- Red Clay Running Lanes Container -->
+                <div id="trackLanesContainer" class="bg-gradient-to-b from-[#E35336] to-[#D14327] divide-y-2 divide-dashed divide-white/50 relative">
+                    <!-- Loading State -->
+                    <div class="p-8 text-center text-white text-sm font-semibold">
+                        <div class="animate-spin w-6 h-6 border-2 border-white border-t-transparent rounded-full mx-auto mb-2"></div>
+                        Lining up the Muscleteers...
+                    </div>
+                </div>
+
+                <!-- Stadium Bottom Grass Trim -->
+                <div class="bg-emerald-600 h-2.5 border-t-2 border-white/40"></div>
+            </div>
+        </section>
+
+        <!-- Recent Check-ins Activity Feed -->
+        <section class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="history" class="w-4 h-4 text-blue-600"></i>
+                    <h3 class="text-base font-extrabold tracking-tight text-slate-900">Your Recent Sessions</h3>
+                </div>
+            </div>
+            <div id="historyContainer" class="bg-white rounded-3xl border border-slate-200/80 p-4 space-y-2.5 shadow-sm">
+                <p class="text-xs text-slate-400 text-center py-2">No check-ins recorded yet.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Onboarding / Profile Photo Creator Modal -->
+    <div id="profileModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl border border-slate-200 p-6 space-y-4 shadow-2xl transform transition-all max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h3 id="modalTitle" class="text-xl font-black text-slate-900">Join the Muscleteers</h3>
+                    <p id="modalSubtitle" class="text-xs text-slate-500 font-medium mt-0.5">Enter your name & snap a quick selfie</p>
+                </div>
+                <button id="closeModalBtn" class="hidden p-2 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Existing Members Quick-Tap List -->
+            <div id="existingMembersSection" class="hidden space-y-2">
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Returning Muscleteer? Tap Your Profile</label>
+                <div id="memberPickerList" class="grid grid-cols-1 gap-2 max-h-36 overflow-y-auto pr-1">
+                    <!-- Populated via JS -->
+                </div>
+                <div class="relative flex py-2 items-center">
+                    <div class="flex-grow border-t border-slate-200"></div>
+                    <span class="flex-shrink mx-3 text-[11px] font-bold uppercase text-slate-400">Or create new Muscleteer</span>
+                    <div class="flex-grow border-t border-slate-200"></div>
+                </div>
+            </div>
+
+            <!-- Step 1: Enter Name FIRST -->
+            <div>
+                <label for="athleteNameInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">1. Your Name</label>
+                <input type="text" id="athleteNameInput" maxlength="20" placeholder="Enter your name (e.g., Omar)" class="w-full bg-slate-50 border border-slate-300 rounded-2xl px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white font-semibold">
+            </div>
+
+            <!-- Step 2: Take a Picture of Yourself -->
+            <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">2. Take Your Runner Photo</label>
+                
+                <div class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-4 flex flex-col items-center justify-center space-y-3">
+                    <!-- Live Camera Feed (Hidden until camera opened) -->
+                    <div id="cameraViewBox" class="hidden relative w-36 h-36 rounded-full overflow-hidden border-4 border-blue-500 shadow-lg bg-black">
+                        <video id="cameraVideo" autoplay playsinline muted class="w-full h-full object-cover scale-x-[-1]"></video>
+                    </div>
+
+                    <!-- Captured Photo Preview Circle -->
+                    <div id="photoPreviewBox" class="relative w-28 h-28 rounded-full overflow-hidden border-4 border-white shadow-md bg-blue-100 flex items-center justify-center">
+                        <img id="capturedPhotoImg" src="" alt="Your selfie" class="hidden w-full h-full object-cover">
+                        <div id="photoPlaceholder" class="text-center p-2">
+                            <i data-lucide="camera" class="w-8 h-8 text-blue-500 mx-auto mb-1"></i>
+                            <span class="text-[10px] font-bold text-blue-700 block leading-tight">No Photo Yet</span>
+                        </div>
+                    </div>
+
+                    <!-- Camera Controls -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 w-full">
+                        <button type="button" id="startCameraBtn" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 transition text-white text-xs font-bold flex items-center space-x-1.5 shadow-sm">
+                            <i data-lucide="camera" class="w-4 h-4"></i>
+                            <span>Open Selfie Camera</span>
+                        </button>
+
+                        <button type="button" id="snapPhotoBtn" class="hidden px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 transition text-white text-xs font-bold flex items-center space-x-1.5 shadow-sm">
+                            <i data-lucide="aperture" class="w-4 h-4"></i>
+                            <span>Snap Photo!</span>
+                        </button>
+
+                        <!-- Native Phone Camera / Photo Library Fallback Input -->
+                        <label for="nativePhotoInput" class="cursor-pointer px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 active:scale-95 transition text-slate-700 border border-slate-300 text-xs font-bold flex items-center space-x-1.5 shadow-sm">
+                            <i data-lucide="image-plus" class="w-4 h-4 text-slate-600"></i>
+                            <span>Phone Camera / Library</span>
+                        </label>
+                        <input type="file" id="nativePhotoInput" accept="image/*" capture="user" class="hidden">
+                    </div>
+                </div>
+            </div>
+
+            <button id="saveProfileBtn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-sky-500 hover:brightness-105 active:scale-[0.98] transition text-white font-extrabold text-base shadow-lg shadow-blue-500/25">
+                Start Racing →
+            </button>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl border border-slate-200 p-6 space-y-5 shadow-2xl">
+            <div class="flex justify-between items-center">
+                <h3 class="text-xl font-black text-slate-900">Invite the Muscleteers</h3>
+                <button id="closeShareModalBtn" class="p-2 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                Share this link on WhatsApp or iMessage. Everyone who opens it joins the Muscleteers running track!
+            </p>
+            <div class="bg-slate-100 p-3 rounded-2xl border border-slate-200 flex items-center justify-between space-x-2">
+                <span id="shareUrlText" class="text-xs text-slate-600 truncate font-mono"></span>
+                <button id="copyLinkBtn" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold shrink-0 active:scale-95 transition">
+                    Copy Link
+                </button>
+            </div>
+            <div class="pt-2 border-t border-slate-100">
+                <p class="text-[11px] text-slate-400">Your Muscleteer ID: <span id="fullUserIdDisplay" class="font-mono text-slate-600 break-all"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Athlete History Inspector Modal -->
+    <div id="memberHistoryModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl border border-slate-200 p-6 space-y-4 shadow-2xl max-h-[82vh] flex flex-col">
+            <div class="flex justify-between items-center shrink-0">
+                <div class="flex items-center space-x-3">
+                    <div id="modalMemberAvatar" class="w-12 h-12 rounded-full overflow-hidden bg-blue-100 border-2 border-blue-200 flex items-center justify-center text-xl font-bold text-blue-700 shrink-0">💪</div>
+                    <div>
+                        <h3 id="modalMemberName" class="text-lg font-black text-slate-900 leading-tight">Athlete Name</h3>
+                        <p id="modalMemberStats" class="text-xs text-slate-500 font-semibold mt-0.5">0 visits • 0d streak</p>
+                    </div>
+                </div>
+                <button id="closeMemberHistoryBtn" class="p-2 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="border-t border-slate-100 pt-3 overflow-y-auto space-y-2 pr-1" id="modalMemberLogsList">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK & Application Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        lucide.createIcons();
+
+        // Global State & Your Live Muscleteers Firebase Config
+        const appId = 'muscleteers-club';
+        const firebaseConfig = {
+            apiKey: "AIzaSyATtqMeU8Nf2TRONPB45_SaY8PPDGWZc4s",
+            authDomain: "muscleteers.firebaseapp.com",
+            projectId: "muscleteers",
+            storageBucket: "muscleteers.firebasestorage.app",
+            messagingSenderId: "592392214009",
+            appId: "1:592392214009:web:ccaf81bb6ed2f5908c5928",
+            measurementId: "G-NR77LQ9K57"
+        };
+
+        let app, auth, db;
+        let currentUser = null;
+        let activeAthleteId = null;
+        let authMode = 'new'; // 'new' or 'edit'
+        let allMembers = [];
+        let currentFilter = 'all'; // 'all', 'quarter', or 'month'
+        let capturedPhotoDataUrl = null;
+        let activeMediaStream = null;
+
+        // DOM Elements
+        const checkInBtn = document.getElementById('checkInBtn');
+        const checkInBtnText = document.getElementById('checkInBtnText');
+        const withdrawCheckInBtn = document.getElementById('withdrawCheckInBtn');
+        const pulseRing = document.getElementById('pulseRing');
+        const lastCheckInText = document.getElementById('lastCheckInText');
+        const trackLanesContainer = document.getElementById('trackLanesContainer');
+        const historyContainer = document.getElementById('historyContainer');
+        const profileModal = document.getElementById('profileModal');
+        const shareModal = document.getElementById('shareModal');
+
+        // Helper: Render circular avatar (supports compressed selfie photo OR legacy emoji/initial)
+        function renderAvatarHTML(member, sizeClasses = "w-10 h-10 text-base") {
+            if (member && member.photoUrl) {
+                return `<img src="${member.photoUrl}" alt="${escapeHTML(member.name || 'Runner')}" class="${sizeClasses} rounded-full object-cover">`;
+            }
+            const fallback = (member && member.avatar) ? member.avatar : (member && member.name ? member.name.charAt(0).toUpperCase() : '🏃');
+            return `<span class="font-extrabold">${escapeHTML(fallback)}</span>`;
+        }
+
+        // Date Helpers
+        function getTodayKey() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function getCurrentMonthPrefix() {
+            return getTodayKey().slice(0, 7);
+        }
+
+        function isDateInCurrentQuarter(dateStr) {
+            if (!dateStr || dateStr.length < 7) return false;
+            const now = new Date();
+            const currentYear = String(now.getFullYear());
+            const currentQuarter = Math.floor(now.getMonth() / 3); // 0=Q1, 1=Q2, 2=Q3, 3=Q4
+            const dateYear = dateStr.slice(0, 4);
+            const dateMonthIndex = parseInt(dateStr.slice(5, 7), 10) - 1;
+            const dateQuarter = Math.floor(dateMonthIndex / 3);
+            return dateYear === currentYear && dateQuarter === currentQuarter;
+        }
+
+        function formatDateDisplay() {
+            const options = { weekday: 'long', month: 'short', day: 'numeric' };
+            document.getElementById('currentDateDisplay').textContent = new Date().toLocaleDateString('en-US', options);
+        }
+
+        // Calculate Consecutive Day Streak
+        function calculateStreak(dates) {
+            if (!dates || dates.length === 0) return 0;
+            const sorted = [...new Set(dates)].sort().reverse();
+            const today = getTodayKey();
+            const yesterdayDate = new Date();
+            yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+            const yesterday = `${yesterdayDate.getFullYear()}-${String(yesterdayDate.getMonth() + 1).padStart(2, '0')}-${String(yesterdayDate.getDate()).padStart(2, '0')}`;
+
+            if (sorted[0] !== today && sorted[0] !== yesterday) return 0;
+
+            let streak = 1;
+            let expectedDate = new Date(sorted[0] + 'T00:00:00');
+            for (let i = 1; i < sorted.length; i++) {
+                expectedDate.setDate(expectedDate.getDate() - 1);
+                const expectedStr = `${expectedDate.getFullYear()}-${String(expectedDate.getMonth() + 1).padStart(2, '0')}-${String(expectedDate.getDate()).padStart(2, '0')}`;
+                if (sorted[i] === expectedStr) {
+                    streak++;
+                } else {
+                    break;
+                }
+            }
+            return streak;
+        }
+
+        // Toast Notification Helper
+        function showToast(msg, isError = false) {
+            const banner = document.getElementById('toastBanner');
+            const text = document.getElementById('toastMessage');
+            const icon = document.getElementById('toastIcon');
+            text.textContent = msg;
+            icon.setAttribute('data-lucide', isError ? 'alert-circle' : 'check-circle-2');
+            icon.className = `w-5 h-5 shrink-0 ${isError ? 'text-red-400' : 'text-emerald-400'}`;
+            lucide.createIcons();
+            banner.classList.remove('hidden');
+            setTimeout(() => banner.classList.add('hidden'), 3500);
+        }
+
+        // Compress Image to small square JPEG (~25KB) so Firestore stores it effortlessly
+        function compressImageToDataUrl(sourceElement, isVideo = false) {
+            const canvas = document.createElement('canvas');
+            const size = 180;
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            const srcW = isVideo ? sourceElement.videoWidth : sourceElement.naturalWidth;
+            const srcH = isVideo ? sourceElement.videoHeight : sourceElement.naturalHeight;
+            const minSide = Math.min(srcW, srcH);
+            const sx = (srcW - minSide) / 2;
+            const sy = (srcH - minSide) / 2;
+
+            if (isVideo) {
+                ctx.translate(size, 0);
+                ctx.scale(-1, 1);
+            }
+            ctx.drawImage(sourceElement, sx, sy, minSide, minSide, 0, 0, size, size);
+            return canvas.toDataURL('image/jpeg', 0.72);
+        }
+
+        // Stop active webcam stream cleanly
+        function stopCameraStream() {
+            if (activeMediaStream) {
+                activeMediaStream.getTracks().forEach(track => track.stop());
+                activeMediaStream = null;
+            }
+            document.getElementById('cameraViewBox').classList.add('hidden');
+            document.getElementById('photoPreviewBox').classList.remove('hidden');
+            document.getElementById('snapPhotoBtn').classList.add('hidden');
+            document.getElementById('startCameraBtn').classList.remove('hidden');
+        }
+
+        // Update Selfie Preview Box in Modal
+        function setPhotoPreview(dataUrl) {
+            capturedPhotoDataUrl = dataUrl;
+            const img = document.getElementById('capturedPhotoImg');
+            const placeholder = document.getElementById('photoPlaceholder');
+            if (dataUrl) {
+                img.src = dataUrl;
+                img.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            } else {
+                img.src = '';
+                img.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+            }
+        }
+
+        // Open Live Selfie Camera
+        document.getElementById('startCameraBtn').addEventListener('click', async () => {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user', width: { ideal: 400 }, height: { ideal: 400 } },
+                    audio: false
+                });
+                activeMediaStream = stream;
+                const video = document.getElementById('cameraVideo');
+                video.srcObject = stream;
+                document.getElementById('photoPreviewBox').classList.add('hidden');
+                document.getElementById('cameraViewBox').classList.remove('hidden');
+                document.getElementById('startCameraBtn').classList.add('hidden');
+                document.getElementById('snapPhotoBtn').classList.remove('hidden');
+            } catch (err) {
+                console.warn("Webcam unavailable, falling back to file input:", err);
+                document.getElementById('nativePhotoInput').click();
+            }
+        });
+
+        // Snap Photo from Live Video Feed
+        document.getElementById('snapPhotoBtn').addEventListener('click', () => {
+            const video = document.getElementById('cameraVideo');
+            if (video.videoWidth > 0) {
+                const compressed = compressImageToDataUrl(video, true);
+                setPhotoPreview(compressed);
+                stopCameraStream();
+                showToast("Selfie captured! 📸");
+            }
+        });
+
+        // Native Phone Camera / Photo Picker Fallback
+        document.getElementById('nativePhotoInput').addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const tempImg = new Image();
+                tempImg.onload = () => {
+                    const compressed = compressImageToDataUrl(tempImg, false);
+                    setPhotoPreview(compressed);
+                    stopCameraStream();
+                    showToast("Photo selected! 📸");
+                };
+                tempImg.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Save Profile / Create New Muscleteer
+        async function saveProfile() {
+            if (!currentUser) return;
+            const nameInput = document.getElementById('athleteNameInput').value.trim();
+
+            if (!nameInput) {
+                showToast("Please enter your name first!", true);
+                document.getElementById('athleteNameInput').focus();
+                return;
+            }
+
+            if (!capturedPhotoDataUrl) {
+                showToast("Please take or choose a photo of yourself!", true);
+                return;
+            }
+
+            const normalizedKey = nameInput.toLowerCase().replace(/[^a-z0-9]/g, '');
+            if (!normalizedKey) {
+                showToast("Name must contain letters or numbers", true);
+                return;
+            }
+
+            const saveBtn = document.getElementById('saveProfileBtn');
+            saveBtn.disabled = true;
+            saveBtn.textContent = "Saving...";
+
+            try {
+                stopCameraStream();
+                if (authMode === 'edit' && activeAthleteId) {
+                    const memberRef = doc(db, 'artifacts', appId, 'public', 'data', 'gym_members', activeAthleteId);
+                    await setDoc(memberRef, {
+                        name: nameInput,
+                        photoUrl: capturedPhotoDataUrl,
+                        updatedAt: new Date().toISOString()
+                    }, { merge: true });
+
+                    profileModal.classList.add('hidden');
+                    renderUI();
+                    showToast("Muscleteer profile updated!");
+                } else {
+                    const existingUser = allMembers.find(m => m.name.trim().toLowerCase() === nameInput.toLowerCase());
+                    if (existingUser) {
+                        await bindDeviceSession(existingUser.id);
+                        profileModal.classList.add('hidden');
+                        renderUI();
+                        showToast(`Welcome back, ${existingUser.name}!`);
+                        return;
+                    }
+
+                    const newAthleteId = `athlete_${normalizedKey}_${Date.now().toString(36)}`;
+                    const memberRef = doc(db, 'artifacts', appId, 'public', 'data', 'gym_members', newAthleteId);
+
+                    await setDoc(memberRef, {
+                        name: nameInput,
+                        photoUrl: capturedPhotoDataUrl,
+                        avatar: nameInput.charAt(0).toUpperCase(),
+                        checkInDates: [],
+                        checkInLogs: [],
+                        lastCheckIn: null,
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
+                    });
+
+                    await bindDeviceSession(newAthleteId);
+                    profileModal.classList.add('hidden');
+                    renderUI();
+                    showToast(`Welcome to Muscleteers, ${nameInput}! 💪🏃‍♂️`);
+                }
+            } catch (err) {
+                console.error("Error saving profile:", err);
+                showToast("Could not save profile. Try again.", true);
+            } finally {
+                saveBtn.disabled = false;
+                updateModalModeUI();
+            }
+        }
+
+        // One-Tap Quick Select an Existing Muscleteer Profile
+        window.selectExistingMember = async function(memberId) {
+            const member = allMembers.find(m => m.id === memberId);
+            if (!member) return;
+            try {
+                stopCameraStream();
+                await bindDeviceSession(member.id);
+                profileModal.classList.add('hidden');
+                renderUI();
+                showToast(`Signed in as ${member.name}!`);
+            } catch (err) {
+                console.error("Quick login failed:", err);
+                showToast("Could not switch profile. Try again.", true);
+            }
+        };
+
+        // Helper to retrieve active filter score for a runner
+        function getFilteredScore(member) {
+            if (currentFilter === 'quarter') return member.quarterlyCount;
+            if (currentFilter === 'month') return member.monthlyCount;
+            return member.totalCount;
+        }
+
+        // Update UI with Current User & Stadium Running Track Leaderboard
+        function renderUI() {
+            const monthPrefix = getCurrentMonthPrefix();
+            const todayKey = getTodayKey();
+
+            const rankedMembers = [...allMembers].map(member => {
+                const dates = Array.isArray(member.checkInDates) ? member.checkInDates : [];
+                const monthlyCount = dates.filter(d => d.startsWith(monthPrefix)).length;
+                const quarterlyCount = dates.filter(d => isDateInCurrentQuarter(d)).length;
+                return {
+                    ...member,
+                    totalCount: dates.length,
+                    quarterlyCount: quarterlyCount,
+                    monthlyCount: monthlyCount,
+                    streak: calculateStreak(dates)
+                };
+            }).sort((a, b) => {
+                const scoreA = getFilteredScore(a);
+                const scoreB = getFilteredScore(b);
+                if (scoreB !== scoreA) return scoreB - scoreA;
+                return b.streak - a.streak;
+            });
+
+            const myProfile = rankedMembers.find(m => m.id === activeAthleteId);
+            const myRankIndex = rankedMembers.findIndex(m => m.id === activeAthleteId);
+
+            if (myProfile) {
+                document.getElementById('headerName').textContent = myProfile.name;
+                document.getElementById('headerAvatarContainer').innerHTML = renderAvatarHTML(myProfile, "w-7 h-7 text-xs");
+                document.getElementById('greetingText').textContent = `Go, ${myProfile.name.split(' ')[0]}!`;
+                document.getElementById('statTotalVisits').textContent = myProfile.totalCount;
+                document.getElementById('statMonthVisits').textContent = myProfile.monthlyCount;
+                document.getElementById('statUserRank').textContent = myRankIndex !== -1 ? `#${myRankIndex + 1}` : '#-';
+                document.getElementById('userStreakBadge').textContent = `${myProfile.streak} Streak`;
+
+                const dates = myProfile.checkInDates || [];
+                const checkedInToday = dates.includes(todayKey);
+
+                if (checkedInToday) {
+                    checkInBtn.className = "relative w-full py-4 px-6 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-emerald-700 font-extrabold text-lg flex items-center justify-center space-x-3 cursor-default";
+                    checkInBtnText.textContent = "Checked In Today ✓";
+                    pulseRing.classList.add('hidden');
+                    withdrawCheckInBtn.classList.remove('hidden');
+                    lastCheckInText.textContent = "You moved forward on the track today! Come back tomorrow.";
+                } else {
+                    checkInBtn.className = "relative w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-105 active:scale-[0.98] transition-all duration-200 shadow-lg shadow-emerald-500/30 flex items-center justify-center space-x-3 text-white font-extrabold text-lg";
+                    checkInBtnText.textContent = "Check In & Advance";
+                    pulseRing.classList.remove('hidden');
+                    withdrawCheckInBtn.classList.add('hidden');
+                    lastCheckInText.textContent = dates.length > 0 
+                        ? `Last run: ${[...dates].sort().reverse()[0]}` 
+                        : "Check in now to take your first steps on the track!";
+                }
+
+                renderHistory(myProfile);
+            }
+
+            if (rankedMembers.length === 0) {
+                trackLanesContainer.innerHTML = `<div class="p-8 text-center text-white/90 text-sm font-bold">No Muscleteers on the track yet. Be the first!</div>`;
+                return;
+            }
+
+            const topRunner = rankedMembers[0];
+            const topScore = getFilteredScore(topRunner);
+            const leaderScore = Math.max(1, topScore);
+            document.getElementById('trackLeaderBadge').textContent = topScore > 0 ? `👑 ${topRunner.name.split(' ')[0]} leads (${topScore})` : 'Starting Line';
+
+            trackLanesContainer.innerHTML = rankedMembers.map((member, index) => {
+                const laneNum = index + 1;
+                const isMe = member.id === activeAthleteId;
+                const displayScore = getFilteredScore(member);
+
+                const progressRatio = displayScore === 0 ? 0 : (displayScore / leaderScore);
+                const leftPercent = Math.round(4 + progressRatio * 78);
+
+                let medalBadge = `<span class="text-[11px] font-black text-white/80">L${laneNum}</span>`;
+                if (laneNum === 1 && displayScore > 0) medalBadge = `<span class="text-sm">🥇</span>`;
+                else if (laneNum === 2 && displayScore > 0) medalBadge = `<span class="text-sm">🥈</span>`;
+                else if (laneNum === 3 && displayScore > 0) medalBadge = `<span class="text-sm">🥉</span>`;
+
+                return `
+                    <div onclick="window.openMemberHistory('${member.id}')" class="cursor-pointer relative h-20 flex items-center px-2 hover:bg-black/10 active:bg-black/20 transition overflow-hidden ${isMe ? 'bg-yellow-300/15' : ''}">
+                        <div class="w-7 h-7 rounded-full bg-black/25 border border-white/40 flex items-center justify-center shrink-0 z-10">
+                            ${medalBadge}
+                        </div>
+
+                        <div class="absolute inset-y-0 left-1/4 border-l border-white/15 pointer-events-none"></div>
+                        <div class="absolute inset-y-0 left-2/4 border-l border-white/15 pointer-events-none"></div>
+                        <div class="absolute inset-y-0 left-3/4 border-l border-white/15 pointer-events-none"></div>
+
+                        <div class="absolute right-0 inset-y-0 w-3.5 finish-checkers opacity-90 border-l-2 border-white"></div>
+
+                        <div class="absolute top-1/2 -translate-y-1/2 transition-all duration-700 ease-out flex flex-col items-center z-20" style="left: ${leftPercent}%;">
+                            <div class="mb-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold whitespace-nowrap shadow-sm flex items-center space-x-1 ${isMe ? 'bg-blue-600 text-white ring-2 ring-white' : 'bg-white text-slate-900'}">
+                                <span class="max-w-[68px] truncate">${escapeHTML(member.name.split(' ')[0])}</span>
+                                <span class="${isMe ? 'text-blue-200' : 'text-orange-600'}">• ${displayScore}</span>
+                            </div>
+
+                            <div class="relative animate-runner">
+                                <div class="w-10 h-10 rounded-full overflow-hidden bg-white flex items-center justify-center text-slate-900 shadow-md ${isMe ? 'ring-3 ring-blue-500 border-2 border-white' : 'border-2 border-white'}">
+                                    ${renderAvatarHTML(member, "w-10 h-10 text-base")}
+                                </div>
+                                ${member.streak >= 2 ? `<span class="absolute -bottom-1 -right-1.5 text-xs drop-shadow">🔥</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // Helper to merge legacy checkInDates with detailed checkInLogs
+        function getNormalizedLogs(member) {
+            const logs = Array.isArray(member.checkInLogs) ? [...member.checkInLogs] : [];
+            const loggedDates = new Set(logs.map(l => l.date));
+            const dates = Array.isArray(member.checkInDates) ? member.checkInDates : [];
+
+            dates.forEach(d => {
+                if (!loggedDates.has(d)) {
+                    logs.push({ date: d, time: '', mapUrl: null });
+                }
+            });
+
+            return logs.sort((a, b) => b.date.localeCompare(a.date));
+        }
+
+        // Build HTML list for check-in entries with clickable location link
+        function buildLogsHTML(logs, limit = null) {
+            if (!logs || logs.length === 0) {
+                return `<p class="text-xs text-slate-400 text-center py-3">No check-ins recorded yet.</p>`;
+            }
+            const slice = limit ? logs.slice(0, limit) : logs;
+            return slice.map(entry => {
+                const dateObj = new Date(entry.date + 'T00:00:00');
+                const formatted = dateObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+                const isToday = entry.date === getTodayKey();
+                const timeBadge = entry.time ? ` • ${escapeHTML(entry.time)}` : '';
+                const locationLinkHTML = entry.mapUrl
+                    ? `<a href="${escapeHTML(entry.mapUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center space-x-1 text-[11px] font-bold text-blue-600 hover:underline mt-1">
+                           <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i>
+                           <span>View Check-In Location</span>
+                       </a>`
+                    : `<span class="inline-flex items-center space-x-1 text-[11px] text-slate-400 mt-1">
+                           <i data-lucide="map-pin-off" class="w-3 h-3 shrink-0"></i>
+                           <span>Location not captured</span>
+                       </span>`;
+
+                return `
+                    <div class="flex items-start justify-between py-2.5 px-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                        <div class="flex items-start space-x-2.5">
+                            <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 mt-1.5 shrink-0"></div>
+                            <div>
+                                <span class="text-xs font-bold text-slate-800 block">${formatted}<span class="text-slate-500 font-medium">${timeBadge}</span></span>
+                                ${locationLinkHTML}
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-bold shrink-0 ml-2 px-2 py-0.5 rounded-full ${isToday ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200/70 text-slate-600'}">
+                            ${isToday ? 'Today' : 'Verified'}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Render Personal Check-in History
+        function renderHistory(myProfile) {
+            const logs = getNormalizedLogs(myProfile);
+            historyContainer.innerHTML = buildLogsHTML(logs, 7);
+            lucide.createIcons();
+        }
+
+        // Open Full History Modal for Any Muscleteer on the Track
+        window.openMemberHistory = function(memberId) {
+            const member = allMembers.find(m => m.id === memberId);
+            if (!member) return;
+
+            const dates = Array.isArray(member.checkInDates) ? member.checkInDates : [];
+            const streak = calculateStreak(dates);
+            const logs = getNormalizedLogs(member);
+
+            document.getElementById('modalMemberAvatar').innerHTML = renderAvatarHTML(member, "w-12 h-12 text-xl");
+            document.getElementById('modalMemberName').textContent = member.name;
+            document.getElementById('modalMemberStats').textContent = `${dates.length} total ${dates.length === 1 ? 'visit' : 'visits'} • 🔥 ${streak}d streak`;
+            document.getElementById('modalMemberLogsList').innerHTML = buildLogsHTML(logs, null);
+            
+            document.getElementById('memberHistoryModal').classList.remove('hidden');
+            lucide.createIcons();
+        };
+
+        // Prevent XSS
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Link current browser session to an Athlete ID in Firestore
+        async function bindDeviceSession(athleteId) {
+            activeAthleteId = athleteId;
+            if (!currentUser) return;
+            const sessionRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'session', 'active');
+            await setDoc(sessionRef, { athleteId: athleteId, updatedAt: new Date().toISOString() });
+            document.getElementById('fullUserIdDisplay').textContent = athleteId;
+        }
+
+        // Capture Current GPS Coordinates
+        function captureCurrentLocation() {
+            return new Promise((resolve) => {
+                if (!navigator.geolocation) {
+                    resolve({ error: 'unsupported' });
+                    return;
+                }
+
+                const onSuccess = (position) => {
+                    const lat = position.coords.latitude.toFixed(6);
+                    const lng = position.coords.longitude.toFixed(6);
+                    resolve({
+                        lat: Number(lat),
+                        lng: Number(lng),
+                        mapUrl: `https://maps.google.com/?q=${lat},${lng}`
+                    });
+                };
+
+                navigator.geolocation.getCurrentPosition(
+                    onSuccess,
+                    (err) => {
+                        if (err.code === 1) {
+                            resolve({ error: 'denied' });
+                            return;
+                        }
+                        navigator.geolocation.getCurrentPosition(
+                            onSuccess,
+                            () => resolve({ error: 'unavailable' }),
+                            { enableHighAccuracy: false, timeout: 7000, maximumAge: 120000 }
+                        );
+                    },
+                    { enableHighAccuracy: true, timeout: 5000, maximumAge: 60000 }
+                );
+            });
+        }
+
+        // Handle Daily Check-In
+        async function handleCheckIn() {
+            if (!currentUser || !activeAthleteId) {
+                openProfileModal('new', false);
+                return;
+            }
+            const todayKey = getTodayKey();
+            const myProfile = allMembers.find(m => m.id === activeAthleteId);
+
+            if (!myProfile) {
+                openProfileModal('new', false);
+                return;
+            }
+
+            const dates = Array.isArray(myProfile.checkInDates) ? myProfile.checkInDates : [];
+            if (dates.includes(todayKey)) {
+                showToast("You're already checked in for today! 💪");
+                return;
+            }
+
+            checkInBtn.disabled = true;
+            checkInBtnText.textContent = "Getting Location...";
+
+            try {
+                const locationResult = await captureCurrentLocation();
+                const hasCoords = locationResult && locationResult.mapUrl;
+                checkInBtnText.textContent = "Advancing...";
+
+                const nowTime = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+                const updatedDates = [...dates, todayKey];
+                const existingLogs = Array.isArray(myProfile.checkInLogs) ? myProfile.checkInLogs : [];
+                const updatedLogs = [
+                    ...existingLogs,
+                    {
+                        date: todayKey,
+                        time: nowTime,
+                        lat: hasCoords ? locationResult.lat : null,
+                        lng: hasCoords ? locationResult.lng : null,
+                        mapUrl: hasCoords ? locationResult.mapUrl : null
+                    }
+                ];
+
+                const memberRef = doc(db, 'artifacts', appId, 'public', 'data', 'gym_members', activeAthleteId);
+                
+                await setDoc(memberRef, {
+                    name: myProfile.name,
+                    photoUrl: myProfile.photoUrl || null,
+                    avatar: myProfile.avatar || myProfile.name.charAt(0).toUpperCase(),
+                    checkInDates: updatedDates,
+                    checkInLogs: updatedLogs,
+                    lastCheckIn: todayKey,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+
+                if (hasCoords) {
+                    showToast("Checked in & moved forward on the track! 📍🏃");
+                } else {
+                    showToast("Checked in & moved forward on the track! 🏃");
+                }
+            } catch (err) {
+                console.error("Check-in failed:", err);
+                showToast("Failed to check in. Check connection.", true);
+            } finally {
+                checkInBtn.disabled = false;
+            }
+        }
+
+        // Withdraw Today's Check-In (Strictly restricted to today's date)
+        async function handleWithdrawCheckIn() {
+            if (!currentUser || !activeAthleteId) return;
+            const todayKey = getTodayKey();
+            const myProfile = allMembers.find(m => m.id === activeAthleteId);
+            if (!myProfile) return;
+
+            const dates = Array.isArray(myProfile.checkInDates) ? myProfile.checkInDates : [];
+            if (!dates.includes(todayKey)) {
+                showToast("No check-in from today to withdraw.", true);
+                return;
+            }
+
+            withdrawCheckInBtn.disabled = true;
+            try {
+                const updatedDates = dates.filter(d => d !== todayKey);
+                const existingLogs = Array.isArray(myProfile.checkInLogs) ? myProfile.checkInLogs : [];
+                const updatedLogs = existingLogs.filter(log => log.date !== todayKey);
+                const sortedRemaining = [...updatedDates].sort().reverse();
+
+                const memberRef = doc(db, 'artifacts', appId, 'public', 'data', 'gym_members', activeAthleteId);
+                await setDoc(memberRef, {
+                    checkInDates: updatedDates,
+                    checkInLogs: updatedLogs,
+                    lastCheckIn: sortedRemaining.length > 0 ? sortedRemaining[0] : null,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+
+                showToast("Today's check-in has been withdrawn.");
+            } catch (err) {
+                console.error("Withdraw check-in failed:", err);
+                showToast("Could not withdraw check-in. Try again.", true);
+            } finally {
+                withdrawCheckInBtn.disabled = false;
+            }
+        }
+
+        function updateModalModeUI() {
+            const existingSection = document.getElementById('existingMembersSection');
+            const pickerList = document.getElementById('memberPickerList');
+            const title = document.getElementById('modalTitle');
+            const subtitle = document.getElementById('modalSubtitle');
+            const saveBtn = document.getElementById('saveProfileBtn');
+
+            if (authMode === 'edit') {
+                existingSection.classList.add('hidden');
+                title.textContent = "Edit Muscleteer Profile";
+                subtitle.textContent = "Update your name or retake your selfie";
+                saveBtn.textContent = "Save Changes";
+            } else {
+                title.textContent = "Join the Muscleteers";
+                subtitle.textContent = "Enter your name & take a picture of yourself";
+                saveBtn.textContent = "Start Racing →";
+
+                if (allMembers.length > 0) {
+                    existingSection.classList.remove('hidden');
+                    pickerList.innerHTML = allMembers.map(m => `
+                        <button type="button" onclick="window.selectExistingMember('${m.id}')" class="w-full flex items-center justify-between px-3 py-2 rounded-2xl bg-slate-50 hover:bg-blue-50 active:scale-[0.98] border border-slate-200 transition text-left">
+                            <div class="flex items-center space-x-3 min-w-0">
+                                <div class="w-9 h-9 rounded-full overflow-hidden bg-blue-100 flex items-center justify-center text-sm font-bold text-blue-700 shrink-0">
+                                    ${renderAvatarHTML(m, "w-9 h-9 text-sm")}
+                                </div>
+                                <span class="font-bold text-sm text-slate-900 truncate">${escapeHTML(m.name)}</span>
+                            </div>
+                            <span class="text-xs font-bold text-blue-600 shrink-0 ml-2">Enter →</span>
+                        </button>
+                    `).join('');
+                } else {
+                    existingSection.classList.add('hidden');
+                }
+            }
+        }
+
+        // Open Profile / Camera Modal
+        function openProfileModal(mode = 'new', allowClose = true) {
+            authMode = mode;
+            stopCameraStream();
+            const myProfile = allMembers.find(m => m.id === activeAthleteId);
+            const closeBtn = document.getElementById('closeModalBtn');
+            const nameInput = document.getElementById('athleteNameInput');
+
+            if (mode === 'edit' && myProfile) {
+                nameInput.value = myProfile.name;
+                setPhotoPreview(myProfile.photoUrl || null);
+            } else {
+                nameInput.value = '';
+                setPhotoPreview(null);
+            }
+
+            if (allowClose && myProfile) {
+                closeBtn.classList.remove('hidden');
+            } else {
+                closeBtn.classList.add('hidden');
+            }
+
+            updateModalModeUI();
+            profileModal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // Initialize Firebase & Real-Time Listeners
+        async function initApp() {
+            formatDateDisplay();
+
+            if (!firebaseConfig) {
+                showToast("Firebase config missing — add your keys to connect!", true);
+                openProfileModal('new', false);
+                return;
+            }
+
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                currentUser = auth.currentUser;
+                if (!currentUser) return;
+
+                const sessionRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'session', 'active');
+                const sessionSnap = await getDoc(sessionRef);
+                if (sessionSnap.exists() && sessionSnap.data().athleteId) {
+                    activeAthleteId = sessionSnap.data().athleteId;
+                    document.getElementById('fullUserIdDisplay').textContent = activeAthleteId;
+                }
+
+                const membersCol = collection(db, 'artifacts', appId, 'public', 'data', 'gym_members');
+
+                onSnapshot(membersCol, (snapshot) => {
+                    allMembers = snapshot.docs.map(docSnap => ({
+                        id: docSnap.id,
+                        ...docSnap.data()
+                    }));
+
+                    const hasProfile = activeAthleteId && allMembers.some(m => m.id === activeAthleteId);
+                    if (!hasProfile) {
+                        openProfileModal('new', false);
+                    }
+                    renderUI();
+                }, (error) => {
+                    console.error("Firestore sync error:", error);
+                    showToast("Sync error. Please refresh.", true);
+                });
+
+            } catch (err) {
+                console.error("Authentication error:", err);
+                showToast("Authentication failed.", true);
+            }
+        }
+
+        // Event Listeners
+        checkInBtn.addEventListener('click', handleCheckIn);
+        withdrawCheckInBtn.addEventListener('click', handleWithdrawCheckIn);
+        document.getElementById('saveProfileBtn').addEventListener('click', saveProfile);
+        document.getElementById('editProfileBtn').addEventListener('click', () => openProfileModal('edit', true));
+        document.getElementById('switchAccountBtn').addEventListener('click', () => openProfileModal('new', true));
+        document.getElementById('closeModalBtn').addEventListener('click', () => {
+            stopCameraStream();
+            profileModal.classList.add('hidden');
+        });
+
+        // Leaderboard Filter Toggles
+        const filterAllBtn = document.getElementById('filterAllTime');
+        const filterQuarterBtn = document.getElementById('filterQuarterly');
+        const filterMonthBtn = document.getElementById('filterMonthly');
+
+        function setActiveFilterTab(filterType) {
+            currentFilter = filterType;
+            const activeClass = "px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-900 shadow-sm transition";
+            const inactiveClass = "px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition";
+
+            filterAllBtn.className = filterType === 'all' ? activeClass : inactiveClass;
+            filterQuarterBtn.className = filterType === 'quarter' ? activeClass : inactiveClass;
+            filterMonthBtn.className = filterType === 'month' ? activeClass : inactiveClass;
+            renderUI();
+        }
+
+        filterAllBtn.addEventListener('click', () => setActiveFilterTab('all'));
+        filterQuarterBtn.addEventListener('click', () => setActiveFilterTab('quarter'));
+        filterMonthBtn.addEventListener('click', () => setActiveFilterTab('month'));
+
+        // Share Sheet / Modal
+        document.getElementById('shareBtn').addEventListener('click', async () => {
+            const shareUrl = window.location.href;
+            document.getElementById('shareUrlText').textContent = shareUrl;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'Muscleteers Gym Track Race',
+                        text: 'Join our Muscleteers running track leaderboard and check in your workouts!',
+                        url: shareUrl
+                    });
+                    return;
+                } catch (err) {}
+            }
+            shareModal.classList.remove('hidden');
+        });
+
+        document.getElementById('closeShareModalBtn').addEventListener('click', () => {
+            shareModal.classList.add('hidden');
+        });
+
+        document.getElementById('closeMemberHistoryBtn').addEventListener('click', () => {
+            document.getElementById('memberHistoryModal').classList.add('hidden');
+        });
+
+        document.getElementById('copyLinkBtn').addEventListener('click', () => {
+            const url = window.location.href;
+            const tempInput = document.createElement('input');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast("Link copied! Paste in WhatsApp or iMessage.");
+            shareModal.classList.add('hidden');
+        });
+
+        // Boot App
+        initApp();
+    </script>
+</body>
+</html>
