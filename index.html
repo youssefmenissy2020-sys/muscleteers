@@ -929,30 +929,24 @@
                     return;
                 }
 
-                const onSuccess = (position) => {
-                    const lat = position.coords.latitude.toFixed(6);
-                    const lng = position.coords.longitude.toFixed(6);
-                    resolve({
-                        lat: Number(lat),
-                        lng: Number(lng),
-                        mapUrl: `https://maps.google.com/?q=${lat},${lng}`
-                    });
-                };
-
                 navigator.geolocation.getCurrentPosition(
-                    onSuccess,
-                    (err) => {
-                        if (err.code === 1) {
-                            resolve({ error: 'denied' });
-                            return;
-                        }
-                        navigator.geolocation.getCurrentPosition(
-                            onSuccess,
-                            () => resolve({ error: 'unavailable' }),
-                            { enableHighAccuracy: false, timeout: 7000, maximumAge: 120000 }
-                        );
+                    (position) => {
+                        const lat = position.coords.latitude.toFixed(6);
+                        const lng = position.coords.longitude.toFixed(6);
+                        resolve({
+                            lat: Number(lat),
+                            lng: Number(lng),
+                            mapUrl: `https://maps.google.com/?q=${lat},${lng}`
+                        });
                     },
-                    { enableHighAccuracy: true, timeout: 5000, maximumAge: 60000 }
+                    (err) => {
+                        console.warn("Geolocation error:", err.code, err.message);
+                        resolve({
+                            error: err.code === 1 ? 'denied' : 'unavailable',
+                            message: err.message
+                        });
+                    },
+                    { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 }
                 );
             });
         }
@@ -1012,9 +1006,11 @@
                 }, { merge: true });
 
                 if (hasCoords) {
-                    showToast("Checked in & moved forward on the track! 📍🏃");
+                    showToast("Checked in with GPS pin! 📍🏃");
+                } else if (locationResult && locationResult.error === 'denied') {
+                    showToast("Checked in! Enable Location in browser settings for GPS pins.", true);
                 } else {
-                    showToast("Checked in & moved forward on the track! 🏃");
+                    showToast("Checked in! (GPS signal weak indoors, try turning on Wi-Fi)", true);
                 }
             } catch (err) {
                 console.error("Check-in failed:", err);
